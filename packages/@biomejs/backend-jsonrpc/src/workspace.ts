@@ -4502,6 +4502,11 @@ export interface Nursery {
 	 */
 	usePackageJsonValidLicense?: UsePackageJsonValidLicenseConfiguration;
 	/**
+	 * Require the os field in package.json to be a valid list of operating systems.
+	 * See https://biomejs.dev/linter/rules/use-package-json-valid-os
+	 */
+	usePackageJsonValidOs?: UsePackageJsonValidOsConfiguration;
+	/**
 	 * Enforce standard names for the parameters of the function passed to new Promise().
 	 * See https://biomejs.dev/linter/rules/use-promise-param-names
 	 */
@@ -7497,6 +7502,8 @@ export type UsePackageJsonValidEnginesConfiguration =
 	RulePlainConfiguration | RuleWithUsePackageJsonValidEnginesOptions;
 export type UsePackageJsonValidLicenseConfiguration =
 	RulePlainConfiguration | RuleWithUsePackageJsonValidLicenseOptions;
+export type UsePackageJsonValidOsConfiguration =
+	RulePlainConfiguration | RuleWithUsePackageJsonValidOsOptions;
 export type UsePromiseParamNamesConfiguration =
 	RulePlainConfiguration | RuleWithUsePromiseParamNamesOptions;
 export type UsePromiseRejectErrorsConfiguration =
@@ -11143,6 +11150,10 @@ export interface RuleWithUsePackageJsonValidLicenseOptions {
 	level: RulePlainConfiguration;
 	options?: UsePackageJsonValidLicenseOptions;
 }
+export interface RuleWithUsePackageJsonValidOsOptions {
+	level: RulePlainConfiguration;
+	options?: UsePackageJsonValidOsOptions;
+}
 export interface RuleWithUsePromiseParamNamesOptions {
 	level: RulePlainConfiguration;
 	options?: UsePromiseParamNamesOptions;
@@ -14474,6 +14485,7 @@ export type UsePackageJsonEnginesOptions = {};
 export type UsePackageJsonValidCpuOptions = {};
 export type UsePackageJsonValidEnginesOptions = {};
 export type UsePackageJsonValidLicenseOptions = {};
+export type UsePackageJsonValidOsOptions = {};
 export interface UsePromiseParamNamesOptions {
 	/**
 	 * Names allowed for the second parameter of the function passed to `new Promise()`.
@@ -16613,6 +16625,7 @@ export type Category =
 	| "lint/nursery/usePackageJsonValidCpu"
 	| "lint/nursery/usePackageJsonValidEngines"
 	| "lint/nursery/usePackageJsonValidLicense"
+	| "lint/nursery/usePackageJsonValidOs"
 	| "lint/nursery/usePromiseParamNames"
 	| "lint/nursery/usePromiseRejectErrors"
 	| "lint/nursery/useReactCompiler"
