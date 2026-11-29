@@ -4172,6 +4172,11 @@ export interface Nursery {
 	 */
 	useAtomicUpdates?: UseAtomicUpdatesConfiguration;
 	/**
+	 * Require await instead of .then(), .catch(), and .finally() to read promise results.
+	 * See https://biomejs.dev/linter/rules/use-await-instead-of-then
+	 */
+	useAwaitInsteadOfThen?: UseAwaitInsteadOfThenConfiguration;
+	/**
 	 * Enforce that await is only used on Promise values.
 	 * See https://biomejs.dev/linter/rules/use-await-thenable
 	 */
@@ -7370,6 +7375,8 @@ export type UseAstroClientOnlyDirectiveValueConfiguration =
 	RulePlainConfiguration | RuleWithUseAstroClientOnlyDirectiveValueOptions;
 export type UseAtomicUpdatesConfiguration =
 	RulePlainConfiguration | RuleWithUseAtomicUpdatesOptions;
+export type UseAwaitInsteadOfThenConfiguration =
+	RulePlainConfiguration | RuleWithUseAwaitInsteadOfThenOptions;
 export type UseAwaitThenableConfiguration =
 	RulePlainConfiguration | RuleWithUseAwaitThenableOptions;
 export type UseBetterDomTraversingConfiguration =
@@ -10737,6 +10744,10 @@ export interface RuleWithUseAstroClientOnlyDirectiveValueOptions {
 export interface RuleWithUseAtomicUpdatesOptions {
 	level: RulePlainConfiguration;
 	options?: UseAtomicUpdatesOptions;
+}
+export interface RuleWithUseAwaitInsteadOfThenOptions {
+	level: RulePlainConfiguration;
+	options?: UseAwaitInsteadOfThenOptions;
 }
 export interface RuleWithUseAwaitThenableOptions {
 	level: RulePlainConfiguration;
@@ -14189,6 +14200,7 @@ export type NoZeroLengthUnitOptions = {};
 export type UseAccessorPairsOptions = {};
 export type UseAstroClientOnlyDirectiveValueOptions = {};
 export type UseAtomicUpdatesOptions = {};
+export type UseAwaitInsteadOfThenOptions = {};
 export type UseAwaitThenableOptions = {};
 export type UseBetterDomTraversingOptions = {};
 export type UseBigintLiteralsOptions = {};
@@ -16550,6 +16562,7 @@ export type Category =
 	| "lint/nursery/useAccessorPairs"
 	| "lint/nursery/useAstroClientOnlyDirectiveValue"
 	| "lint/nursery/useAtomicUpdates"
+	| "lint/nursery/useAwaitInsteadOfThen"
 	| "lint/nursery/useAwaitThenable"
 	| "lint/nursery/useBetterDomTraversing"
 	| "lint/nursery/useBigintLiterals"
