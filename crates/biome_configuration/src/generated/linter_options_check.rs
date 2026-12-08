@@ -3103,6 +3103,7 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
         "useGithubWorkflowName",
         TypeId::of::<biome_rule_options::use_github_workflow_name::UseGithubWorkflowNameOptions>(),
     ));
+    result.push(("nursery", "useGithubWorkflowScopedPermissions", TypeId::of::<biome_rule_options::use_github_workflow_scoped_permissions::UseGithubWorkflowScopedPermissionsOptions>()));
     result.push((
         "nursery",
         "useGithubWorkflowStepName",

@@ -4397,6 +4397,11 @@ export interface Nursery {
 	 */
 	useGithubWorkflowName?: UseGithubWorkflowNameConfiguration;
 	/**
+	 * Disallow permissions: write-all and permissions: read-all in GitHub Actions workflows.
+	 * See https://biomejs.dev/linter/rules/use-github-workflow-scoped-permissions
+	 */
+	useGithubWorkflowScopedPermissions?: UseGithubWorkflowScopedPermissionsConfiguration;
+	/**
 	 * Require a name for the steps of GitHub Actions workflows.
 	 * See https://biomejs.dev/linter/rules/use-github-workflow-step-name
 	 */
@@ -7450,6 +7455,8 @@ export type UseGithubWorkflowJobNameConfiguration =
 	RulePlainConfiguration | RuleWithUseGithubWorkflowJobNameOptions;
 export type UseGithubWorkflowNameConfiguration =
 	RulePlainConfiguration | RuleWithUseGithubWorkflowNameOptions;
+export type UseGithubWorkflowScopedPermissionsConfiguration =
+	RulePlainConfiguration | RuleWithUseGithubWorkflowScopedPermissionsOptions;
 export type UseGithubWorkflowStepNameConfiguration =
 	RulePlainConfiguration | RuleWithUseGithubWorkflowStepNameOptions;
 export type UseGlobalRegexInMatchAllConfiguration =
@@ -11012,6 +11019,10 @@ export interface RuleWithUseGithubWorkflowNameOptions {
 	level: RulePlainConfiguration;
 	options?: UseGithubWorkflowNameOptions;
 }
+export interface RuleWithUseGithubWorkflowScopedPermissionsOptions {
+	level: RulePlainConfiguration;
+	options?: UseGithubWorkflowScopedPermissionsOptions;
+}
 export interface RuleWithUseGithubWorkflowStepNameOptions {
 	level: RulePlainConfiguration;
 	options?: UseGithubWorkflowStepNameOptions;
@@ -14373,6 +14384,7 @@ export interface UseFencedCodeLanguageOptions {
 export type UseFlatMathMinMaxOptions = {};
 export type UseGithubWorkflowJobNameOptions = {};
 export type UseGithubWorkflowNameOptions = {};
+export type UseGithubWorkflowScopedPermissionsOptions = {};
 export type UseGithubWorkflowStepNameOptions = {};
 export type UseGlobalRegexInMatchAllOptions = {};
 export type UseGlobalRegexInReplaceAllOptions = {};
@@ -16534,6 +16546,7 @@ export type Category =
 	| "lint/nursery/useFlatMathMinMax"
 	| "lint/nursery/useGithubWorkflowJobName"
 	| "lint/nursery/useGithubWorkflowName"
+	| "lint/nursery/useGithubWorkflowScopedPermissions"
 	| "lint/nursery/useGithubWorkflowStepName"
 	| "lint/nursery/useGlobalRegexInMatchAll"
 	| "lint/nursery/useGlobalRegexInReplaceAll"
